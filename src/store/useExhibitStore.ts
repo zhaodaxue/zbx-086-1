@@ -38,6 +38,7 @@ export const useExhibitStore = create<ExhibitState>((set, get) => ({
   isAnimating: false,
 
   selectExhibit: (id: string) => {
+    if (get().selectedId === id) return;
     set({ selectedId: id });
     get().rotateToExhibit(id);
   },

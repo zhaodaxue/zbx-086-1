@@ -22,12 +22,14 @@ export const ExhibitItem: React.FC<ExhibitItemProps> = ({ exhibit, radius }) => 
     selectExhibit(exhibit.id);
   };
 
-  const apparentAngle = (exhibit.angle + rotation) % 360;
-  const normalizedAngle = apparentAngle < 0 ? apparentAngle + 360 : apparentAngle;
-  const isFront = normalizedAngle > 270 || normalizedAngle < 90;
-  const distanceFromCenter = Math.abs(
-    normalizedAngle > 180 ? 360 - normalizedAngle : normalizedAngle
-  );
+  const exhibitFrontAngle = ((360 - exhibit.angle) % 360 + 360) % 360;
+  const normalizedRotation = ((rotation % 360) + 360) % 360;
+  let rawDiff = exhibitFrontAngle - normalizedRotation;
+  while (rawDiff > 180) rawDiff -= 360;
+  while (rawDiff < -180) rawDiff += 360;
+  const distanceFromFront = Math.abs(rawDiff);
+  const isFront = distanceFromFront < 30;
+  const distanceFromCenter = distanceFromFront;
   const scale = 1 - (distanceFromCenter / 180) * 0.3;
   const opacity = isFront ? 1 : 0.6 - (distanceFromCenter / 180) * 0.3;
 

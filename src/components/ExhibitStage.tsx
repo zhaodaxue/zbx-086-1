@@ -14,10 +14,8 @@ export const ExhibitStage: React.FC = () => {
       animationDuration: 700,
     });
 
-  const handleStageClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) {
-      clearSelection();
-    }
+  const handleStageClick = () => {
+    clearSelection();
   };
 
   return (
